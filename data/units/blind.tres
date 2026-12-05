@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "blind"
+display_name = "Слепец"
+health = 66
+damage = 12
+initiative = 72
+size = 1
+actions = 2
+attack_width = 2
+tint = Color(0.6, 0.32, 0.39, 1)

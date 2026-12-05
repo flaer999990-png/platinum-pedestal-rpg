@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hero"
+display_name = "Искатель"
+health = 95
+damage = 22
+initiative = 78
+size = 1
+actions = 3
+attack_width = 1
+tint = Color(0.25, 0.48, 0.66, 1)

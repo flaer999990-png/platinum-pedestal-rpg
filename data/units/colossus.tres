@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "colossus"
+display_name = "Пещерный кошмар (3 места)"
+health = 290
+damage = 20
+initiative = 31
+size = 3
+actions = 3
+attack_width = 3
+tint = Color(0.53, 0.26, 0.3, 1)

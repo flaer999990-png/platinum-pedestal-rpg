@@ -1,0 +1,100 @@
+{
+	"alpha_policy": "Deterministic cutout export: alpha >= 0.5 becomes 1, all other alpha becomes 0; RGB unchanged, no resizing.",
+	"exports": {
+		"adventurer": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				626,
+				169
+			],
+			"source_rect": [
+				46,
+				526,
+				626,
+				169
+			]
+		},
+		"backpack": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				256,
+				255
+			],
+			"source_rect": [
+				79,
+				782,
+				256,
+				255
+			]
+		},
+		"diary": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				195,
+				199
+			],
+			"source_rect": [
+				459,
+				833,
+				195,
+				199
+			]
+		},
+		"sleeping-bag": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				654,
+				140
+			],
+			"source_rect": [
+				749,
+				560,
+				654,
+				140
+			]
+		},
+		"tent-torn-a": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				669,
+				360
+			],
+			"source_rect": [
+				37,
+				58,
+				669,
+				360
+			]
+		},
+		"tent-torn-b": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				664,
+				318
+			],
+			"source_rect": [
+				754,
+				98,
+				664,
+				318
+			]
+		},
+		"waking-bed": {
+			"partial_alpha_pixels": 0,
+			"size": [
+				663,
+				176
+			],
+			"source_rect": [
+				739,
+				858,
+				663,
+				176
+			]
+		}
+	},
+	"source_size": [
+		1448,
+		1086
+	]
+}

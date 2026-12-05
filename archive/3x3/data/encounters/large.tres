@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/encounter_definition.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="2"]
+[ext_resource type="Resource" path="res://data/units/nightmare.tres" id="3"]
+[ext_resource type="Resource" path="res://data/units/rat.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "2. Крупный враг и крыса"
+description = "Кошмар занимает позиции 1 и 2. Пробитие складывает урон по его местам; крыса стоит на третьем."
+enemies = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])

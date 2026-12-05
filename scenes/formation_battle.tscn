@@ -1,0 +1,379 @@
+[gd_scene load_steps=7 format=3]
+[ext_resource type="Script" path="res://scripts/formation_battle.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/battle/battle_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/battle/pixel/cave-outline-v1.png" id="3"]
+[ext_resource type="Script" path="res://scripts/formation_board.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ornate_panel.gd" id="5"]
+[sub_resource type="SystemFont" id="Serif"]
+font_names = PackedStringArray("Georgia", "Times New Roman")
+font_weight = 700
+
+[node name="FormationBattle" type="Control"]
+unique_name_in_owner = true
+layout_mode = 3
+anchor_right = 1
+anchor_bottom = 1
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Cave" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+anchor_bottom = 1
+texture = ExtResource("3")
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Board" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+offset_left = 20
+offset_right = -20
+offset_top = 160
+offset_bottom = 635
+clip_contents = true
+script = ExtResource("4")
+
+[node name="Header" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+offset_left = 20
+offset_top = 16
+offset_right = -20
+offset_bottom = 84
+script = ExtResource("5")
+
+[node name="HeaderRow" type="HBoxContainer" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Header/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ПЛАТИНОВЫЙ ПЬЕДЕСТАЛ"
+theme_override_font_sizes/font_size = 19
+theme_override_fonts/font = SubResource("Serif")
+custom_minimum_size = Vector2(300,0)
+
+[node name="Turn" type="Label" parent="Header/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "РАЗРЫВ СТРОЯ"
+theme_override_font_sizes/font_size = 23
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="LogToggle" type="Button" parent="Header/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Журнал +"
+focus_mode = 0
+custom_minimum_size = Vector2(125,42)
+
+[node name="Restart" type="Button" parent="Header/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Заново"
+focus_mode = 0
+custom_minimum_size = Vector2(105,42)
+
+[node name="Scenarios" type="Button" parent="Header/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Выбор встречи"
+focus_mode = 0
+custom_minimum_size = Vector2(165,42)
+
+[node name="InitiativePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+offset_left = 20
+offset_top = 94
+offset_right = -20
+offset_bottom = 148
+script = ExtResource("5")
+
+[node name="InitiativeLayout" type="HBoxContainer" parent="InitiativePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OrderTitle" type="Label" parent="InitiativePanel/InitiativeLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ИНИЦИАТИВА"
+theme_override_font_sizes/font_size = 13
+custom_minimum_size = Vector2(130,0)
+
+[node name="OrderScroll" type="ScrollContainer" parent="InitiativePanel/InitiativeLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_scroll_mode = 0
+horizontal_scroll_mode = 1
+
+[node name="Initiative" type="HBoxContainer" parent="InitiativePanel/InitiativeLayout/OrderScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Wave" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+offset_left = 360
+offset_right = -32
+offset_top = 156
+offset_bottom = 185
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1,0.7,0.4,1)
+theme_override_colors/font_outline_color = Color(0.02,0.025,0.03,1)
+theme_override_constants/outline_size = 4
+
+[node name="Hud" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+offset_left = 20
+offset_top = 651
+offset_right = -20
+offset_bottom = 882
+script = ExtResource("5")
+
+[node name="HudBody" type="VBoxContainer" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Main" type="HBoxContainer" parent="Hud/HudBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeroPane" type="HBoxContainer" parent="Hud/HudBody/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(334,170)
+theme_override_constants/separation = 10
+
+[node name="HeroPortrait" type="TextureRect" parent="Hud/HudBody/Main/HeroPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(112,164)
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="HeroInfo" type="VBoxContainer" parent="Hud/HudBody/Main/HeroPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(210,0)
+theme_override_constants/separation = 8
+
+[node name="Actor" type="Label" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Искатель"
+theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="ActorPosition" type="Label" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "КЛЕТКА 11 / ИН 78"
+theme_override_font_sizes/font_size = 12
+
+[node name="HeroHealth" type="ProgressBar" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(200,17)
+show_percentage = false
+
+[node name="HeroHealthText" type="Label" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "95 / 95 ОЗ"
+theme_override_font_sizes/font_size = 13
+
+[node name="ActorAP" type="Label" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆ ◆ ◆   3 / 3 ОД"
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1,0.76,0.35,1)
+
+[node name="ActorStatus" type="Label" parent="Hud/HudBody/Main/HeroPane/HeroInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 2
+
+[node name="ActionGrid" type="GridContainer" parent="Hud/HudBody/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 7
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 6
+
+[node name="TargetPane" type="VBoxContainer" parent="Hud/HudBody/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(250,0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="TargetTitle" type="Label" parent="Hud/HudBody/Main/TargetPane"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ЦЕЛЬ И ПРИКРЫТИЕ"
+theme_override_font_sizes/font_size = 11
+
+[node name="TargetName" type="Label" parent="Hud/HudBody/Main/TargetPane"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Выберите клетку"
+theme_override_font_sizes/font_size = 21
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="TargetHealth" type="ProgressBar" parent="Hud/HudBody/Main/TargetPane"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(240,15)
+show_percentage = false
+
+[node name="Inspect" type="Label" parent="Hud/HudBody/Main/TargetPane"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 12
+custom_minimum_size = Vector2(240,45)
+autowrap_mode = 2
+
+[node name="EndTurn" type="Button" parent="Hud/HudBody/Main/TargetPane"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tab   ЗАВЕРШИТЬ ХОД"
+focus_mode = 0
+custom_minimum_size = Vector2(240,42)
+
+[node name="Hint" type="Label" parent="Hud/HudBody"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Выберите действие и цель."
+theme_override_font_sizes/font_size = 13
+custom_minimum_size = Vector2(0,30)
+autowrap_mode = 2
+
+[node name="JournalPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 20
+offset_right = 360
+offset_top = 160
+offset_bottom = 305
+visible = false
+script = ExtResource("5")
+
+[node name="JournalBody" type="VBoxContainer" parent="JournalPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="JournalTitle" type="Label" parent="JournalPanel/JournalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ЖУРНАЛ БОЯ"
+theme_override_font_sizes/font_size = 12
+
+[node name="Log" type="RichTextLabel" parent="JournalPanel/JournalBody"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(310,105)
+size_flags_vertical = 3
+scroll_following = true
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="Shade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1
+anchor_bottom = 1
+color = Color(0.015,0.02,0.03,0.66)
+
+[node name="Setup" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -430
+offset_right = 430
+offset_top = -230
+offset_bottom = 230
+script = ExtResource("5")
+
+[node name="Inset" type="MarginContainer" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Choices" type="VBoxContainer" parent="Setup/Inset"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SetupTitle" type="Label" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ПЛАТИНОВЫЙ ПЬЕДЕСТАЛ"
+theme_override_font_sizes/font_size = 29
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="Brief" type="Label" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "РАЗРЫВ СТРОЯ\n\n20 клеток. Общая инициатива. Удерживайте отряд под давлением с двух сторон.\nОбъявленный прыжок можно предугадать и сорвать."
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 2
+
+[node name="StartDefense" type="Button" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "УДЕРЖАТЬ СТРОЙ   /   волны с двух сторон"
+focus_mode = 0
+custom_minimum_size = Vector2(120,42)
+
+[node name="StartBreakthrough" type="Button" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ПРОРЫВ   /   Кошмар и страж за его спиной"
+focus_mode = 0
+custom_minimum_size = Vector2(120,42)
+
+[node name="EnemyIntercepts" type="CheckButton" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Вражеский страж перехватывает объявленные прыжки"
+
+[node name="Previous" type="Button" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+text = "Выбрать встречу"
+focus_mode = 0
+
+[node name="Controls" type="Label" parent="Setup/Inset/Choices"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1-9 - действия    Пробел / Q / E - тайминги    Tab - завершить ход\nКолесо мыши и края поля - обзор    Золотая метка - активный боец"
+theme_override_font_sizes/font_size = 12
+
+[node name="Scree" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -14
+

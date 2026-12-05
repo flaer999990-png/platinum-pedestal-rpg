@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "support"
+display_name = "Союзник"
+health = 75
+damage = 18
+initiative = 58
+size = 1
+actions = 3
+attack_width = 1
+tint = Color(0.51, 0.38, 0.64, 1)

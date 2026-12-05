@@ -1,0 +1,9 @@
+Use case: style-transfer. Asset type: one 3 by 3 icon KIT for a pixel dark-fantasy battle HUD.
+Input image is the primary style and palette reference, not an interface to copy.
+Create nine SEPARATE square icons in a strict 3 columns by 3 rows grid, generous transparent gaps around every cell, equal cell size. No text and no frames. Transparent alpha background.
+Order row 1: a diagonal worn steel sword; two layered amber spear-like slashes; three jagged ascending amber flame blades.
+Order row 2: a glowing turquoise healing hand holding a leaf; an amber sun rune for damage enhancement; two curved amber arrows exchanging positions.
+Order row 3: a small red healing potion bottle; a rolled ivory linen bandage; a small amber tonic bottle.
+Each symbol fills the same 70% area of its cell and is visually distinct at 64px. Materials and silhouettes should be ornate enough to belong to the supplied game concept, while legible as actual gameplay buttons. No people.
+Shared style bible: richly textured hand-placed pixel clusters, crisp discrete color edges, dark desaturated blue-black stone, restrained cold cyan mushroom light, warm amber light accents, readable side-view silhouettes, no smooth airbrush shading. Cold cave light from the back and warm amber rim light from the front left. Detailed pixel-game rendering like the primary reference, not low-resolution block icons.
+No letters, no numbers, no logos, no watermark, no overall background, no cast shadows, no glow outside icons, no particles or motion blur.

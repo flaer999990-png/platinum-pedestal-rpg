@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/formation_encounter.gd" id="1"]
+[ext_resource type="Resource" path="res://data/units/illyria.tres" id="illyria"]
+[ext_resource type="Resource" path="res://data/units/support.tres" id="support"]
+[ext_resource type="Resource" path="res://data/units/hero.tres" id="hero"]
+[ext_resource type="Resource" path="res://data/units/rat.tres" id="rat"]
+[ext_resource type="Resource" path="res://data/units/blind.tres" id="blind"]
+[ext_resource type="Resource" path="res://data/units/nightmare.tres" id="nightmare"]
+
+[resource]
+script = ExtResource("1")
+width = 20
+first_team = "player"
+starting_units = Array[Dictionary]([{"unit": ExtResource("illyria"), "team": "player", "pos": 8, "ability": "", "id": "illyria", "initiative": 67},
+{"unit": ExtResource("support"), "team": "player", "pos": 9, "ability": "guard", "id": "support", "initiative": 58},
+{"unit": ExtResource("hero"), "team": "player", "pos": 11, "abilities": ["jump", "leap_strike", "rush"], "id": "hero", "initiative": 78},
+{"unit": ExtResource("nightmare"), "team": "enemy", "pos": 12, "ability": "", "id": "tank", "initiative": 51},
+{"unit": ExtResource("blind"), "team": "enemy", "pos": 15, "ability": "guard", "id": "blind", "initiative": 72},
+{"unit": ExtResource("rat"), "team": "enemy", "pos": 16, "id": "rat", "initiative": 46}])
+reinforcement_units = Array[Dictionary]([])

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/formation_encounter.gd" id="1"]
+[ext_resource type="Resource" path="res://data/units/rat.tres" id="rat"]
+
+[resource]
+script = ExtResource("1")
+starting_units = Array[Dictionary]([{"unit": ExtResource("rat"), "team": "enemy", "pos": 10, "id": "tunnel_rat", "items": []}])

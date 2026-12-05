@@ -1,0 +1,92 @@
+[gd_scene load_steps=13 format=3]
+[ext_resource type="Script" path="res://scripts/prologue_camp.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/prologue_player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/prologue_hotspot.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prologue_hud.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/cave-v1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/tent-torn-a-v1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/tent-torn-b-v1.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/waking-bed-v1.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/diary-v1.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/backpack-v1.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/adventurer-v1.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/prologue/camp/sleeping-bag-v1.png" id="12"]
+
+[node name="PrologueCamp" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, -40)
+texture = ExtResource("5")
+centered = false
+
+[node name="TentA" type="Sprite2D" parent="."]
+position = Vector2(640, 720)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("6")
+offset = Vector2(0, -180)
+modulate = Color(0.78, 0.8, 0.83, 1)
+[node name="TentB" type="Sprite2D" parent="."]
+position = Vector2(1540, 720)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("7")
+offset = Vector2(0, -159)
+modulate = Color(0.78, 0.8, 0.83, 1)
+[node name="WakingBed" type="Sprite2D" parent="."]
+position = Vector2(325, 742)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("8")
+offset = Vector2(0, -88)
+
+[node name="Points" type="Node2D" parent="."]
+[node name="Diary" parent="Points" instance=ExtResource("3")]
+position = Vector2(590, 737)
+point_id = "diary"
+display_name = "Мой дневник"
+[node name="Sprite" parent="Points/Diary" index="0"]
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("9")
+[node name="Backpack" parent="Points" instance=ExtResource("3")]
+position = Vector2(950, 730)
+point_id = "backpack"
+display_name = "Рюкзак авантюриста"
+[node name="Sprite" parent="Points/Backpack" index="0"]
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("10")
+[node name="Body" parent="Points" instance=ExtResource("3")]
+position = Vector2(1320, 738)
+point_id = "body"
+display_name = "Погибший искатель"
+[node name="Sprite" parent="Points/Body" index="0"]
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("11")
+[node name="SleepingBag" parent="Points" instance=ExtResource("3")]
+position = Vector2(1760, 738)
+point_id = "sleeping_bag"
+display_name = "Спальник искателя"
+[node name="Sprite" parent="Points/SleepingBag" index="0"]
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("12")
+[node name="Exit" parent="Points" instance=ExtResource("3")]
+position = Vector2(2650, 720)
+point_id = "exit"
+display_name = "Выход из лагеря"
+action_name = "Подойти к штольне"
+interaction_radius = 190.0
+destination = "tunnel"
+entrance = "from_camp"
+blocked_flag = "camp_tunnel_blocked"
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(325, 725)
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(800, 450)
+position_smoothing_enabled = false
+[node name="HUD" parent="." instance=ExtResource("4")]
+
+[editable path="Points/Diary"]
+[editable path="Points/Backpack"]
+[editable path="Points/Body"]
+[editable path="Points/SleepingBag"]
+

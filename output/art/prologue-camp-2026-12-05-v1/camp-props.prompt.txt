@@ -1,0 +1,21 @@
+Стиль «Пиксельная графика» проекта «Платиновый пьедестал».
+Основной референс рисовки - выбранный вариант Иллирии «Чёткий контур».
+Чёткая пиксельная 2D-графика: квадратные группы пикселей, ступенчатые края,
+тёмный внешний контур, крупные цветовые формы и сдержанная детализация.
+Упрощённые материалы с короткими цветовыми переходами от основного тона к тени.
+Суровое тёмное фэнтези, изношенные материалы, выразительный серьёзный силуэт.
+Приглушённая палитра, глубокие читаемые тени и небольшие цветовые акценты.
+Свет сверху и спереди, простой и устойчивый; сценические эффекты отдельно.
+Боковой игровой вид; ракурс и масштаб следуют карточке ассета и эталону набора.
+Единая пиксельная сетка и одинаковая плотность деталей у объектов одного плана.
+Резкий контур, чистые промежутки между формами, читаемость в игровом размере.
+Без фотореалистичных текстур, мягкого рисования, градиентных ореолов,
+размытия, сглаженной пиксельной сетки, текста, логотипов и водяных знаков.
+Use case: stylized-concept.
+Asset type: deliberately planned transparent sprite part sheet for one abandoned camp location in a Godot game. Each object must be isolated for separate interaction and removal.
+Reference image: Illyria "Clear outline" is STYLE ONLY. Do not copy the woman, clothing or staff. Match its coarse square pixels, clear outline, simplified colour shapes and restrained detail.
+One transparent wide sheet, aspect 4:3, with exactly SEVEN isolated props, arranged in THREE separated horizontal rows. Generous empty transparent gutters between ALL props and 64px margin around sheet. No background, no ground, no shared shadow, no labels.
+ROW 1, upper 45% of sheet: LEFT one torn brown canvas ridge tent, RIGHT a second torn grey-brown ridge tent with a collapsed pole and tattered entrance. Both pitched on flat ground in straight side game view, ridge tents shoulder-high relative to a standing adult, each entire tent visible including pegs. Old canvas with a few LARGE readable holes and ragged hems; no fancy embroidery.
+ROW 2, middle 28%: LEFT one dead adult adventurer lying on his side, head to the left, feet right, worn dark brown cloak and boots, face obscured, hands resting naturally, fully clothed, stylised non-graphic, NO visible injuries, NO blood or exposed flesh; RIGHT one rolled-out worn sleeping bag, empty, brown-grey fabric, low horizontal profile.
+ROW 3, bottom 27%: LEFT one upright worn leather adventurer backpack with straps and buckles; CENTER one small closed dark leather personal diary with visibly uneven torn page edges, no lettering or symbols; RIGHT one simple rough sleeping mat and rumpled wool blanket where the player woke, empty, low horizontal profile.
+Lighting above and front, no cast shadows baked around sprites. Natural grounded straight side-view with slight depth consistent with a side-on 2D game; absolutely no top-down/isometric projection. Shared palette of deep charcoal outlines, brown and grey worn fabrics, muted metal. Coarse deliberate pixel clusters, crisp edges, no realistic texture noise, no soft halo. Each prop a single intact disconnected cutout. Important: real transparent alpha; objects never touch each other or cell boundaries. Do not add a standing hero, fire, crates, weapons, jewels, monsters, effects or extra objects.

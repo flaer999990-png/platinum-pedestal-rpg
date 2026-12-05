@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "illyria"
+display_name = "Иллирия"
+health = 80
+damage = 20
+initiative = 67
+size = 1
+actions = 3
+attack_width = 1
+tint = Color(0.35, 0.55, 0.38, 1)

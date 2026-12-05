@@ -1,0 +1,426 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/timing_panel.tscn" id="2"]
+[ext_resource type="Theme" path="res://assets/battle/battle_theme.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/battle/cave.png" id="4"]
+[ext_resource type="Script" path="res://scripts/ornate_panel.gd" id="5"]
+
+[sub_resource type="SystemFont" id="Serif"]
+font_names = PackedStringArray("Georgia", "Times New Roman")
+font_weight = 700
+
+
+[node name="BattlePrototype" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3")
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 2
+
+[node name="SetupDim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.02, 0.03, 0.68)
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_right = 1
+offset_left = 18
+offset_top = 16
+offset_right = -18
+offset_bottom = 84
+grow_horizontal = 2
+script = ExtResource("5")
+
+[node name="Margin" type="MarginContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="Header" type="HBoxContainer" parent="TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="TopBar/Margin/Header"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+text = "ПЛАТИНОВЫЙ ПЬЕДЕСТАЛ"
+theme_override_font_sizes/font_size = 18
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="Turn" type="Label" parent="TopBar/Margin/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ПОДГОТОВКА"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="Restart" type="Button" parent="TopBar/Margin/Header"]
+custom_minimum_size = Vector2(245, 40)
+layout_mode = 2
+focus_mode = 0
+text = "Подготовка / перезапуск"
+
+[node name="Setup" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -660
+offset_top = -325
+offset_right = 660
+offset_bottom = 325
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5")
+
+[node name="Margin" type="MarginContainer" parent="Setup"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Setup/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Heading" type="Label" parent="Setup/Margin/Content"]
+layout_mode = 2
+text = "ПОДГОТОВКА К БОЮ"
+theme_override_font_sizes/font_size = 27
+theme_override_fonts/font = SubResource("Serif")
+
+[node name="Formation" type="Button" parent="Setup/Margin/Content/Heading"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+text = "Разрыв строя · 20 клеток"
+
+[node name="Encounter" type="OptionButton" parent="Setup/Margin/Content"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Description" type="Label" parent="Setup/Margin/Content"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="LoadoutTitle" type="Label" parent="Setup/Margin/Content"]
+layout_mode = 2
+text = "Личные ячейки 7 / 8 / 9. По одному предмету в ячейке. Набор меняется только перед боем."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="Loadouts" type="GridContainer" parent="Setup/Margin/Content"]
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 10
+
+[node name="Start" type="Button" parent="Setup/Margin/Content"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+text = "НАЧАТЬ БОЙ"
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 20
+
+[node name="Instructions" type="Label" parent="Setup/Margin/Content"]
+layout_mode = 2
+text = "1-9 - выберите действие, затем нажмите на допустимую цель на поле. Стоимость списывается после выбора цели.\nПробел - атака и поддержка. Из тыла сначала E - пригибание союзников впереди.\nПри атаке врага: Q - парирование или E - уклонение. Отличное уклонение даёт контратаку.\n\nВнешнее кольцо сжимается через неподвижные зоны: красный - плохо, жёлтый - хорошо, зелёный - отлично.\nОкно 0,60 с. Перед ним подготовка 0,75 с. Первое нажатие фиксирует результат; раннее нажатие - плохо.\nОтпускайте клавишу перед следующей проверкой. У защиты Q и E разные по сложности зоны.\n\nTab - завершить личный ход. Esc - отменить выбор. Золотой круг под ногами - активный боец.\nЗелёный круг - допустимая цель. У крупных врагов несколько позиций, но один личный ход."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="Combat" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+
+[node name="Board" type="Control" parent="Combat"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 150
+offset_bottom = -294
+mouse_filter = 2
+
+[node name="Players" type="HBoxContainer" parent="Combat/Board"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0.455
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+anchor_left = 0.025
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="Enemies" type="HBoxContainer" parent="Combat/Board"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0.975
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+anchor_left = 0.545
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="Timing" parent="Combat" instance=ExtResource("2")]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330
+offset_top = 84
+offset_right = 330
+offset_bottom = 394
+grow_horizontal = 2
+
+[node name="Journal" type="PanelContainer" parent="Combat"]
+layout_mode = 0
+offset_left = 22
+offset_top = 106
+offset_right = 350
+offset_bottom = 202
+
+[node name="Margin" type="MarginContainer" parent="Combat/Journal"]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Combat/Journal/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Combat/Journal/Margin/Content"]
+layout_mode = 2
+text = "ЖУРНАЛ БОЯ  /  прокрутка мышью"
+theme_override_font_sizes/font_size = 11
+
+[node name="Log" type="RichTextLabel" parent="Combat/Journal/Margin/Content"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+scroll_following = true
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="TargetHint" type="Label" parent="Combat"]
+layout_mode = 1
+anchor_left = 0.13
+anchor_top = 1
+anchor_right = 0.87
+anchor_bottom = 1
+offset_top = -285
+offset_bottom = -250
+grow_vertical = 0
+autowrap_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_shadow_color = Color(0,0,0,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+mouse_filter = 2
+
+[node name="HUD" type="PanelContainer" parent="Combat"]
+layout_mode = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 18
+offset_top = -246
+offset_right = -18
+offset_bottom = -16
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("5")
+
+[node name="Margin" type="MarginContainer" parent="Combat/HUD"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Body" type="Control" parent="Combat/HUD/Margin"]
+layout_mode = 2
+
+[node name="Hero" type="Control" parent="Combat/HUD/Margin/Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0.3
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Combat/HUD/Margin/Body/Hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_right = 150
+expand_mode = 1
+stretch_mode = 6
+clip_contents = true
+mouse_filter = 2
+
+[node name="Stats" type="VBoxContainer" parent="Combat/HUD/Margin/Body/Hero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 164
+theme_override_constants/separation = 7
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+layout_mode = 2
+text = "Искатель"
+theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = SubResource("Serif")
+mouse_filter = 2
+
+[node name="Position" type="Label" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+mouse_filter = 2
+
+[node name="Health" type="ProgressBar" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+show_percentage = false
+mouse_filter = 2
+
+[node name="HealthText" type="Label" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+
+[node name="AP" type="Label" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1,0.77,0.34,1)
+mouse_filter = 2
+
+[node name="Effect" type="Label" parent="Combat/HUD/Margin/Body/Hero/Stats"]
+layout_mode = 2
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Combat/HUD/Margin/Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 0.72
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+anchor_left = 0.315
+theme_override_constants/separation = 6
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Combat/HUD/Margin/Body/Actions"]
+layout_mode = 2
+text = "СПОСОБНОСТИ"
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = SubResource("Serif")
+mouse_filter = 2
+
+[node name="Abilities" type="HBoxContainer" parent="Combat/HUD/Margin/Body/Actions"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Items" type="HBoxContainer" parent="Combat/HUD/Margin/Body/Actions"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Target" type="VBoxContainer" parent="Combat/HUD/Margin/Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+anchor_left = 0.745
+theme_override_constants/separation = 7
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Combat/HUD/Margin/Body/Target"]
+layout_mode = 2
+text = "ВЫБРАННАЯ ЦЕЛЬ"
+theme_override_font_sizes/font_size = 11
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Combat/HUD/Margin/Body/Target"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 2
+theme_override_fonts/font = SubResource("Serif")
+mouse_filter = 2
+
+[node name="Health" type="ProgressBar" parent="Combat/HUD/Margin/Body/Target"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Combat/HUD/Margin/Body/Target"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="EndTurn" type="Button" parent="Combat/HUD/Margin/Body/Target"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+focus_mode = 0
+text = "Tab  ЗАВЕРШИТЬ ХОД"
+theme_override_fonts/font = SubResource("Serif")
+theme_override_font_sizes/font_size = 15
+
+[node name="Footer" type="Label" parent="."]
+layout_mode = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_top = -14
+grow_vertical = 0
+text = "1-6 - действия   7-9 - предметы   Tab - конец хода   Esc - отмена выбора   |   Характеристики прототипа временные"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 10
+mouse_filter = 2

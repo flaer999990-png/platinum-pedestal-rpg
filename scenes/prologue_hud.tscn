@@ -1,0 +1,213 @@
+[gd_scene load_steps=9 format=3]
+[ext_resource type="Script" path="res://scripts/prologue_hud.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/prologue_inventory.tscn" id="2"]
+
+[sub_resource type="SystemFont" id="BodyFont"]
+font_names = PackedStringArray("Segoe UI", "Arial")
+[sub_resource type="SystemFont" id="TitleFont"]
+font_names = PackedStringArray("Georgia", "Times New Roman")
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.055, 0.065, 0.082, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.44, 0.37, 0.25, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.12, 0.13, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.32, 0.25, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 11.0
+content_margin_bottom = 11.0
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.23, 0.22, 0.20, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.58, 0.38, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 11.0
+content_margin_bottom = 11.0
+[sub_resource type="Theme" id="Theme"]
+default_font = SubResource("BodyFont")
+default_font_size = 21
+Label/colors/font_color = Color(0.84, 0.82, 0.76, 1)
+Label/colors/font_shadow_color = Color(0.015, 0.02, 0.03, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+RichTextLabel/colors/default_color = Color(0.82, 0.81, 0.77, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonHover")
+Button/styles/focus = SubResource("ButtonHover")
+Button/colors/font_color = Color(0.9, 0.85, 0.73, 1)
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme")
+
+[node name="Header" type="MarginContainer" parent="Screen"]
+anchor_right = 1.0
+offset_left = 38.0
+offset_top = 26.0
+offset_right = -200.0
+offset_bottom = 116.0
+mouse_filter = 2
+[node name="Column" type="VBoxContainer" parent="Screen/Header"]
+layout_mode = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+[node name="Row" type="HBoxContainer" parent="Screen/Header/Column"]
+layout_mode = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+[node name="Title" type="Label" parent="Screen/Header/Column/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("TitleFont")
+theme_override_font_sizes/font_size = 30
+text = "Брошенный лагерь"
+[node name="Journal" type="Button" parent="Screen/Header/Column/Row"]
+visible = false
+layout_mode = 2
+text = "J  Дневник"
+focus_mode = 0
+[node name="Inventory" type="Button" parent="Screen/Header/Column/Row"]
+visible = false
+layout_mode = 2
+text = "I  Рюкзак"
+focus_mode = 0
+[node name="Restart" type="Button" parent="Screen/Header/Column/Row"]
+visible = false
+layout_mode = 2
+text = "Заново"
+focus_mode = 0
+[node name="Objective" type="Label" parent="Screen/Header/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.65, 0.66, 0.65, 1)
+text = "Осмотреть лагерь"
+
+[node name="Footer" type="Label" parent="Screen"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = -47.0
+offset_right = -38.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.59, 0.61, 0.62, 1)
+text = "A / D   Перемещение       E   Осмотреть       I   Инвентарь       J   Дневник       Esc   Закрыть"
+mouse_filter = 2
+[node name="Prompt" type="Label" parent="Screen"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -122.0
+offset_right = -30.0
+offset_bottom = -78.0
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.94, 0.85, 0.65, 1)
+horizontal_alignment = 1
+mouse_filter = 2
+[node name="Toast" type="Label" parent="Screen"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.35
+offset_left = -500.0
+offset_top = -25.0
+offset_right = 500.0
+offset_bottom = 45.0
+horizontal_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+[node name="Shade" type="ColorRect" parent="Screen"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.016, 0.026, 0.74)
+
+[node name="Dialog" type="PanelContainer" parent="Screen"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -225.0
+offset_right = 470.0
+offset_bottom = 225.0
+theme_override_styles/panel = SubResource("Card")
+[node name="Margin" type="MarginContainer" parent="Screen/Dialog"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+[node name="Column" type="VBoxContainer" parent="Screen/Dialog/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+[node name="Title" type="Label" parent="Screen/Dialog/Margin/Column"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("TitleFont")
+theme_override_font_sizes/font_size = 31
+text = "Пробуждение"
+[node name="Tabs" type="HBoxContainer" parent="Screen/Dialog/Margin/Column"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Missions" type="Button" parent="Screen/Dialog/Margin/Column/Tabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Задания"
+[node name="Thoughts" type="Button" parent="Screen/Dialog/Margin/Column/Tabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Мысли"
+[node name="Characters" type="Button" parent="Screen/Dialog/Margin/Column/Tabs"]
+layout_mode = 2
+toggle_mode = true
+text = "Биографии"
+[node name="Body" type="RichTextLabel" parent="Screen/Dialog/Margin/Column"]
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = false
+scroll_active = true
+[node name="InventoryPanel" parent="Screen/Dialog/Margin/Column" instance=ExtResource("2")]
+visible = false
+layout_mode = 2
+[node name="Actions" type="HBoxContainer" parent="Screen/Dialog/Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 2
+[node name="Secondary" type="Button" parent="Screen/Dialog/Margin/Column/Actions"]
+layout_mode = 2
+text = "Оставить"
+[node name="Primary" type="Button" parent="Screen/Dialog/Margin/Column/Actions"]
+layout_mode = 2
+text = "Продолжить"
+

@@ -1,0 +1,19 @@
+Стиль «Пиксельная графика» проекта «Платиновый пьедестал».
+Основной референс рисовки - выбранный вариант Иллирии «Чёткий контур».
+Чёткая пиксельная 2D-графика: квадратные группы пикселей, ступенчатые края,
+тёмный внешний контур, крупные цветовые формы и сдержанная детализация.
+Упрощённые материалы с короткими цветовыми переходами от основного тона к тени.
+Суровое тёмное фэнтези, изношенные материалы, выразительный серьёзный силуэт.
+Приглушённая палитра, глубокие читаемые тени и небольшие цветовые акценты.
+Свет сверху и спереди, простой и устойчивый; сценические эффекты отдельно.
+Боковой игровой вид; ракурс и масштаб следуют карточке ассета и эталону набора.
+Единая пиксельная сетка и одинаковая плотность деталей у объектов одного плана.
+Резкий контур, чистые промежутки между формами, читаемость в игровом размере.
+Без фотореалистичных текстур, мягкого рисования, градиентных ореолов,
+размытия, сглаженной пиксельной сетки, текста, логотипов и водяных знаков.
+Use case: stylized-concept.
+Asset type: empty environment background for an actual Godot side-scrolling exploration location, not a concept screenshot.
+Reference image 1 (Illyria): rendering STYLE ONLY, square pixel clusters, outline thickness and limited colour forms. Do not copy the woman.
+Reference image 2 (cave): environment STYLE and cold muted colour language ONLY; do not copy the bridge, river, masonry or composition.
+Create one extra-wide panoramic background, aspect 3:1, for "Abandoned camp" inside a widened natural cave chamber. This is a grounded natural cave floor, no chasm. Strict straight side-view 2D with layered depth: distant low-contrast cave recesses, readable angular rock walls, broad arching stone ceiling, a few small cyan cave mushrooms and restrained moss. On the right edge a natural tunnel continues into shadow. The walkable continuous horizontal ground line is exactly 80% down the image, never sloped, with a mostly empty quiet horizontal strip above it for separately drawn hero and props. The bottom 20% is solid stratified stone foreground. The playable floor is flat, rough stone and small gravel; it spans the entire image. Keep contrast low behind objects but cave shapes readable, avoid enormous empty black voids. Human scale: hero about 23% image height; cavern ceiling high above head.
+Cool desaturated blue-grey stone, small muted brown mineral accents, subtle directional ambient light from upper front. NO tents, bodies, sleeping bags, backpacks, books, campfire or any other camp props: all will be separate sprites. NO character, creature, UI, indicators, grid, lettering, glowing fog, water, bridge, sunrays or baked particles. No painterly texture or atmospheric blur. Match the coarse confident pixel clusters of the references; preserve sharp edges. Fill the image to its edges.
