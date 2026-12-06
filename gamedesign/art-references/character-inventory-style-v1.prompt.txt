@@ -1,0 +1,39 @@
+Tool: built-in image_gen.imagegen
+Source: output/art/character-interface/2026-12-06-v1/01-equipment.initial.png
+Approval 2026-12-06: character rendering and inventory-item rendering only.
+The original layout and slot set were superseded by the user's corrections.
+
+Стиль «Пиксельная графика» проекта «Платиновый пьедестал».
+Основной референс рисовки - выбранный вариант Иллирии «Чёткий контур».
+Чёткая пиксельная 2D-графика: квадратные группы пикселей, ступенчатые края,
+тёмный внешний контур, крупные цветовые формы и сдержанная детализация.
+Упрощённые материалы с короткими цветовыми переходами от основного тона к тени.
+Суровое тёмное фэнтези, изношенные материалы, выразительный серьёзный силуэт.
+Приглушённая палитра, глубокие читаемые тени и небольшие цветовые акценты.
+Свет сверху и спереди, простой и устойчивый; сценические эффекты отдельно.
+Боковой игровой вид; ракурс и масштаб следуют карточке ассета и эталону набора.
+Единая пиксельная сетка и одинаковая плотность деталей у объектов одного плана.
+Резкий контур, чистые промежутки между формами, читаемость в игровом размере.
+Без фотореалистичных текстур, мягкого рисования, градиентных ореолов,
+размытия, сглаженной пиксельной сетки, текста, логотипов и водяных знаков.
+
+Use case: ui-mockup. One polished but unapproved design proposal for the Russian dark fantasy RPG «Платиновый пьедестал». This is a legible 16:9 full-screen PC game interface, target 1920x1080, orthographic flat UI view with crisp pixel artwork. No outer presentation board, no tilted device, no framing scenery. Large purposeful panels, generous spacing, readable Cyrillic labels. Shared visual system across the three requested screens: near-black charcoal recessed panels, restrained worn bronze 1-2 art-pixel edges, muted grey-brown leather, subdued parchment cream for text, a small desaturated teal selection accent, amber for prepared actions. Sparse squared corners, no excessive medieval ornament. Background is quiet dark rock, nearly flat. Match pixel density, avoid tiny visual noise.
+
+The exact Russian pixel style block above governs the ART. For this UI concept only, override its no-text clause: draw only the short Cyrillic UI labels explicitly requested, clean and legible, with a large restrained readable bitmap font; no random glyphs or pseudo-language. Also override its side-view clause for the paper doll: the same hero is shown standing almost frontally so both equipment sides are visible. No invented logo, faction emblem, rarity glow, mana bar, weight system, level values, primary-stat names, skill costs or cooldown values.
+
+Persistent top navigation: three tabs with exact text «СНАРЯЖЕНИЕ», «НАВЫКИ И ХАРАКТЕРИСТИКИ», «ДНЕВНИК», and a restrained close X at far right. Header below: «БЕЗЫМЯННЫЙ» and smaller «Мастер кинжалов». Slim party selector at far left: exactly three square portrait positions, first has the same dark-haired young man active, the other two are subdued blank silhouettes rather than invented companion identities. Inventories are PERSONAL: label this explicitly as «Личный рюкзак» where shown, never shared party storage.
+
+On the equipment and skills screens use a restrained prepared-actions strip along the bottom, divided into one ordinary attack icon labeled key «1», a group labeled «Активные навыки» with EXACTLY THREE slots bearing keys «2», «3», «4», and a group labeled «Боевые предметы» with EXACTLY TWO slots bearing keys «5», «6». Ordinary attack is separate and is not one of the three active skills. These loadouts are prepared before battle; no fourth skill or third consumable. This first concept is the outside-combat preparation view, no battle HUD, no battle grid.
+
+All item, equipment and branch choices shown are illustrative layout proposals, not new canonical game rules. Design must feel practical, material and legible, restrained dark fantasy pixel art instead of soft painted fantasy UI.
+
+SCREEN 1 OF 3 - EQUIPMENT AND PERSONAL INVENTORY.
+Reference image roles in order: image 1 = composition reference ONLY (full-body character with equipped-item sockets alongside, NOT its blond man or soft painted style). Image 2 = inventory organization reference ONLY (objects occupy multiple square grid cells according to silhouette, NOT its bright saturated palette). Image 3 = mandatory pixel rendering style ONLY, do not copy this elf's face, hair, costume, staff or emblem. Image 4 = current Nameless character appearance reference, translate that same man and costume into the pixel style of image 3. These are references, not edit targets.
+
+Layout: the active top tab is «СНАРЯЖЕНИЕ». After the slim party selector, left 42% shows a tall complete full-body pixel figure of Nameless in a quiet recessed fitting panel, head and both feet entirely visible, six neat equipment sockets around the sides, small quiet connector notches. Keep the hero recognizable at this scale. Adult thin man 25-30, short dark tousled hair, blue eyes, small healed facial scars, worn simple dark dense cloth, hood lowered. HIS ANATOMICAL LEFT hand and all fingers are completely wrapped in white cloth (viewer-right in this near-frontal pose). HIS RIGHT hand is in a brown leather fingerless glove and bracer (viewer-left). Holds two daggers of different lengths, one per hand, several spare sheathed daggers attached practically. No staff, no elf ears, no changed hand sides. Dagger, dark cloth, bracer, boot equipment icons are illustrative, no ornate new armor.
+
+Right 50% is a large personal backpack panel with exact title «Личный рюкзак». Inside is a precise 10-column by 6-row SQUARE grid with thin readable boundaries, not enormous empty slots. Pack about 60% of the grid with distinct crisp pixel objects of different sizes: 1x3 dagger, 2x3 rolled dark garment, 1x2 glass bottles, 2x1 rolled bandage, 2x2 small leather pouch, a small key and black diamond shards. Every item fits whole grid cells cleanly; no overlaps, no cut-off objects, no duplicate visual clutter. Leave enough visibly empty cells to communicate capacity. Beneath the grid a selected-item card with a larger pixel bandage icon and only these short labels «Повязка», «Описание предмета», «Назначить в слот». A modest shard icon with label «Шарды» at the lower right, no gold coin currency. Short helper «Выбери предмет для подробностей».
+
+Use the specified prepared strip along the bottom: ordinary attack key 1 separate, exactly three active slots 2 3 4, exactly two personal item slots 5 6. Do not copy the old three-consumable implementation. Under the portrait pane a restrained footer note «Подготовка до боя». On an inactive equipment socket use an unobtrusive empty silhouette rather than a question mark.
+
+The figure is the visual anchor but the grid and object silhouettes stay equally readable. Final image is one complete cohesive game screen. No explanatory annotations outside the screen, no second screen, no montage.
